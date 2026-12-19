@@ -1,15 +1,12 @@
-# ESP32 Solar Attic Fan Controller
+# An ESP32 controller for a solar attic fan
 
-A custom two-layer controller PCB that adds environmental sensing, solar monitoring, USB-C programming, and intelligent relay control to an existing solar-powered attic fan.
+The fan already had a solar panel. I wanted to add temperature and humidity sensing and control the fan with a relay. I also wanted to be able to plug the board into my laptop and work on it indoors.
 
-![KiCad 3D render of the controller PCB](docs/images/board-3d.png)
+![KiCad render of my two-layer board](docs/images/board-3d.png)
 
-## What it demonstrates
+The solar input goes through a buck converter. That output and USB-C feed the same 5 V rail through separate diodes. I added a hardware cutoff for low input voltage so the ESP32 doesn’t have to make that decision while its own power is dropping.
 
-- Mixed-source power design: a 65 V-capable solar buck and USB input feed a diode-ORed 5 V system rail.
-- Embedded hardware integration: ESP32-WROOM-32E, CP2102N USB-UART, SHT40 sensing, ADC monitoring, and relay control.
-- Power-aware design: hardware UVLO keeps the controller stable while firmware can make higher-level fan decisions.
-- PCB production workflow: KiCad schematic/layout, RF keepout, BOM optimization, and JLCPCB assembly outputs.
+I sent the board to JLCPCB. Before I install the ESP32, I’ll check the 5 V and 3.3 V rails.
 
 ## System architecture
 
@@ -55,4 +52,4 @@ The fan-current path stays outside this PCB. The controller drives an external r
 
 ## Notes
 
-This is an in-progress portfolio snapshot. Verify the latest design and component revisions before manufacturing. No license is granted for commercial manufacture or redistribution.
+Verify the latest design and component revisions before manufacturing. No license is granted for commercial manufacture or redistribution.
